@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Event Horizon – Event Management</title>
+  <link rel="stylesheet" href="style.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500&display=swap" rel="stylesheet" />
+</head>
+<body>
+
+  <!-- HEADER -->
+  <header>
+    <div class="header-inner">
+      <div class="logo">
+        <span class="logo-icon">◈</span>
+        <span class="logo-text">Event Horizon</span>
+      </div>
+      <p class="tagline">Where every moment finds its place.</p>
+    </div>
+  </header>
+
+  <!-- MAIN CONTENT -->
+  <main>
+
+    <!-- SEARCH BAR -->
+    <section class="search-section">
+      <div class="search-wrapper">
+        <span class="search-icon">⌕</span>
+        <input
+          type="text"
+          id="searchInput"
+          placeholder="Search events by name or date…"
+          oninput="filterEvents()"
+        />
+      </div>
+    </section>
+
+    <!-- ADD EVENT FORM -->
+    <section class="form-section">
+      <h2 class="section-title">Add New Event</h2>
+      <div id="formWarning" class="warning hidden">⚠ Please fill in all fields before adding an event.</div>
+      <div class="form-grid">
+        <div class="form-group">
+          <label for="eventName">Event Name</label>
+          <input type="text" id="eventName" placeholder="e.g. Annual Tech Summit" />
+        </div>
+        <div class="form-group">
+          <label for="eventDate">Event Date</label>
+          <input type="date" id="eventDate" />
+        </div>
+        <div class="form-group full-width">
+          <label for="eventDesc">Event Description</label>
+          <textarea id="eventDesc" rows="3" placeholder="Briefly describe what this event is about…"></textarea>
+        </div>
+        <div class="form-group full-width">
+          <button id="addBtn" onclick="addEvent()">+ Add Event</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- EVENTS LIST -->
+    <section class="events-section">
+      <div class="events-header">
+        <h2 class="section-title">Upcoming &amp; Past Events</h2>
+        <div class="legend">
+          <span class="legend-item"><span class="legend-dot upcoming"></span> Upcoming</span>
+          <span class="legend-item"><span class="legend-dot past"></span> Past</span>
+        </div>
+      </div>
+      <div id="eventsContainer" class="events-grid"></div>
+      <p id="noResults" class="no-results hidden">No events match your search.</p>
+    </section>
+
+  </main>
+
+  <!-- FOOTER -->
+  <footer>
+    <p>Crafted by <strong>Faraz Khan Bangash</strong> &copy; <span id="year"></span> &mdash; Event Horizon</p>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
